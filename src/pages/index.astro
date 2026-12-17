@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 
+// Un solo slide por decision de Michalina (17/12/2026): la portada anuncia la
+// proxima exposicion y nada mas. La foto original es vertical, asi que el banner
+// apaisado es un recorte (mano y pezon, encuadre que ella pidio) y en movil se
+// sirve la foto entera con `mobileImage`.
 const slides = [
-  // Sin `mobileImage`: solo hay fotogramas apaisados (1920x1080, confirmado por
-  // Michalina). En movil el slide ocupa casi toda la pantalla, asi que recortar
-  // a vertical se comeria la figura, que esta a la izquierda del encuadre: con
-  // `mobileFit: "contain"` se ve el fotograma entero, como los otros dos slides.
-  { image: "/images/exhibitions/haunted-clouds-haunted-lands/promo.jpg", title: "Haunted Clouds, Haunted Lands", subtitle: "Malpais, Barcelona | November 19, 2026, 7 PM | Loop City Screen 2026", link: "/exhibitions/haunted-clouds-haunted-lands/", type: "screening", mobileFit: "contain" },
-  { image: "/images/exhibitions/asymmetric-futures/promo.jpg", mobileImage: "/images/exhibitions/asymmetric-futures/mobile.jpg", title: "Joan Pallé: Asymmetric Futures", subtitle: "Piana Gallery, Kraków | October 3 – November 8, 2026", link: "/exhibitions/asymmetric-futures/", type: "exhibition", mobileFit: "contain" },
-  { image: "/images/exhibitions/the-sun-has-grown-old/promo.jpg", mobileImage: "/images/exhibitions/the-sun-has-grown-old/mobile.jpg", title: "The Sun Has Grown Old", subtitle: "Palace of Art, Kraków | November 6 – 30, 2026 | Open Eyes Art Festival", link: "/exhibitions/the-sun-has-grown-old/", type: "exhibition", mobileFit: "contain" },
+  { image: "/images/exhibitions/muscles-are-growing-in-my-brain/promo.jpg", mobileImage: "/images/exhibitions/muscles-are-growing-in-my-brain/mobile.jpg", title: "Agata Zbylut: Muscles Are Growing in My Brain", subtitle: "MCSW Elektrownia, Radom | February 5 – April 4, 2027", link: "/exhibitions/muscles-are-growing-in-my-brain/", type: "exhibition" },
 ];
 
 // Linked straight from the home page: these pages carry the artists' names and
@@ -64,13 +62,17 @@ const podcasts = [
         </div>
       </div>
     ))}
-    <button class="slide-prev" onclick="slideNav(-1)">&#8249;</button>
-    <button class="slide-next" onclick="slideNav(1)">&#8250;</button>
-    <div class="slide-dots">
-      {slides.map((_, i) => (
-        <button class={`dot ${i === 0 ? 'active' : ''}`} data-dot={i} onclick={`goSlide(${i})`} />
-      ))}
-    </div>
+    {slides.length > 1 && (
+      <>
+        <button class="slide-prev" onclick="slideNav(-1)">&#8249;</button>
+        <button class="slide-next" onclick="slideNav(1)">&#8250;</button>
+        <div class="slide-dots">
+          {slides.map((_, i) => (
+            <button class={`dot ${i === 0 ? 'active' : ''}`} data-dot={i} onclick={`goSlide(${i})`} />
+          ))}
+        </div>
+      </>
+    )}
   </div>
 
   <!-- Video section -->
@@ -464,7 +466,9 @@ const podcasts = [
   </style>
 
   <script is:inline>
-    const totalSlides = 2;
+    // Se cuenta en el DOM: estaba fijado a mano en 2 cuando habia 3 slides, asi
+    // que el tercero no se alcanzaba ni con las flechas ni con el temporizador.
+    const totalSlides = document.querySelectorAll('.slide').length;
     let current = 0;
     let timer;
 
@@ -473,7 +477,8 @@ const podcasts = [
       document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
       current = n;
       document.querySelector(`.slide[data-index="${current}"]`).classList.add('active');
-      document.querySelector(`.dot[data-dot="${current}"]`).classList.add('active');
+      const dot = document.querySelector(`.dot[data-dot="${current}"]`);
+      if (dot) dot.classList.add('active');
       resetTimer();
     }
 
@@ -483,6 +488,7 @@ const podcasts = [
 
     function resetTimer() {
       clearInterval(timer);
+      if (totalSlides < 2) return;
       timer = setInterval(() => slideNav(1), 5000);
     }
 
