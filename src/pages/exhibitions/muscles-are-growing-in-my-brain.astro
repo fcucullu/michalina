@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const photos = [1];
+const alts: Record<number, string> = {
+  1: 'Agata Zbylut, Muscles Are Growing in My Brain, MCSW Elektrownia, Radom, 2027',
+};
+---
+<Base
+  title="Muscles Are Growing in My Brain — Michalina Sablik"
+  description="Muscles Are Growing in My Brain (W moim mózgu rosną mięśnie) — solo exhibition by Agata Zbylut at MCSW Elektrownia in Radom, curated by Michalina Sablik, 5 February – 4 April 2027."
+>
+  <div class="container page-content">
+    <div class="ex-layout">
+      <div class="ex-text">
+        <h1>Muscles Are Growing in My Brain</h1>
+        <p class="exhibition-detail-venue">MCSW Elektrownia | Radom | 2027</p>
+        <div class="exhibition-detail-body">
+          <p>Muscles Are Growing in My Brain is a solo exhibition by Agata Zbylut that brings together works made over more than a decade and the artist's most recent pieces. Her sharp practice, full of humour, is built on working with her own biography and body, on self-portraiture and on performance for the camera, in which she tests social norms and expectations on herself. The artist examines the changing forms of oppression directed at women and the mechanisms of contemporary patriarchy, while observing the evolution of feminist discourse and the various forms of women's agency — from the struggle for subjectivity to the crossing of entrenched social and moral norms.</p>
+          <p>The narrative of the exhibition revolves around two symbolic spaces of struggle: the chapel and the clinic. The first refers to the role of the Catholic Church in consolidating the patriarchal social order in Poland since the 1990s and in disciplining women's bodies. The artist looks closely at religious symbols, rituals and hierarchies, and at the notions of women's social role that come with them. She is also interested in the historical exclusion of women from the spaces of power and of intellectual life. Reaching for items of clothing, furs and liturgical vestments, Zbylut undermines their settled meanings, performs queer displacements and takes over the "insignia of power". In this way she creates speculative scenarios of an alternative order, in which women occupy positions so far closed to them. She calls into being a community of rebellious bitches — figures who rise against the subordination of women and of other species.</p>
+          <p>The second space is the clinic, in which the artist examines the beauty industry, aesthetic medicine and plastic surgery, as well as the pressure surrounding women's appearance and its class dimensions. The body becomes an object of constant labour, correction and improvement, subordinated to shifting standards of beauty. Zbylut is interested both in the social mechanisms of that pressure and in the ambivalence of women's agency — the tension between internalised norms and the right to decide about one's own body. The clinical space of the exhibition recalls scenes from body horror films, in which processes of transformation take on an unsettling, grotesque dimension. The artist confronts the aesthetic promises of wellness and eternal youth with physicality, pain and deformation, usually hidden away in the process of beautification.</p>
+          <p>The exhibition is accompanied by a publication of the same title, combining Agata Zbylut's artistic biography with a catalogue of works and reflections on the key feminist questions addressed in her practice.</p>
+        </div>
+        <div class="exhibition-detail-credits">
+          <p><strong>Dates:</strong> 5 February – 4 April 2027</p>
+          <p><strong>Artist:</strong> Agata Zbylut</p>
+          <p><strong>Curator:</strong> Michalina Sablik</p>
+          <p><strong>Artists involved in the exhibition:</strong> Kasia Szkoda Piątkowska, Kinga Iwasiuk</p>
+          <p><strong>Coordination:</strong> Joanna Nita-Samb</p>
+          <p><strong>Venue:</strong> Mazowieckie Centrum Sztuki Współczesnej Elektrownia, ul. Mikołaja Kopernika 1, 26-600 Radom</p>
+        </div>
+      </div>
+      <div class="ex-thumbs">
+        {photos.map((n) => (
+          <img src={`/images/exhibitions/muscles-are-growing-in-my-brain/${n}.jpg`} alt={alts[n]} loading="lazy" class="thumb" data-index={n - 1} onclick="openLightbox(this.dataset.index)" />
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()">&times;</button>
+    <button class="lb-prev" onclick="navLightbox(-1)">&#8249;</button>
+    <img id="lb-img" src="" alt="Agata Zbylut, Muscles Are Growing in My Brain" />
+    <button class="lb-next" onclick="navLightbox(1)">&#8250;</button>
+  </div>
+
+  <style>
+    .ex-layout { display: grid; grid-template-columns: 1fr 280px; gap: 2.5rem; align-items: start; }
+    .ex-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; cursor: pointer; transition: opacity 0.2s; }
+    .thumb:hover { opacity: 0.8; }
+    @media (max-width: 700px) { .ex-layout { grid-template-columns: 1fr; } .ex-thumbs { grid-template-columns: 1fr 1fr 1fr; } }
+    #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; align-items: center; justify-content: center; }
+    #lightbox.active { display: flex; }
+    #lb-img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; }
+    .lb-close { position: absolute; top: 1rem; right: 1.5rem; font-size: 2.5rem; color: #fff; background: none; border: none; cursor: pointer; z-index: 10; }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3rem; color: #fff; background: none; border: none; cursor: pointer; padding: 1rem; z-index: 10; }
+    .lb-prev { left: 1rem; } .lb-next { right: 1rem; }
+    .lb-prev:hover, .lb-next:hover { color: #ccc; }
+  </style>
+
+  <script is:inline define:vars={{ photoCount: photos.length, photoAlts: alts }}>
+    const totalPhotos = photoCount;
+    let currentIndex = 0;
+    function showPhoto() { const img = document.getElementById('lb-img'); img.src = `/images/exhibitions/muscles-are-growing-in-my-brain/${currentIndex + 1}.jpg`; img.alt = photoAlts[currentIndex + 1] || ''; }
+    function openLightbox(index) { currentIndex = parseInt(index); showPhoto(); document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+    function navLightbox(dir) { currentIndex = (currentIndex + dir + totalPhotos) % totalPhotos; showPhoto(); }
+    document.addEventListener('keydown', (e) => { if (!document.getElementById('lightbox').classList.contains('active')) return; if (e.key === 'Escape') closeLightbox(); if (e.key === 'ArrowLeft') navLightbox(-1); if (e.key === 'ArrowRight') navLightbox(1); });
+    window.openLightbox = openLightbox; window.closeLightbox = closeLightbox; window.navLightbox = navLightbox;
+  </script>
+</Base>
